@@ -1,0 +1,14 @@
+# Dependencies (restored with `npm install`)
+node_modules/
+
+# Build output (recreated with `npm run build`)
+dist/
+
+# Firebase deploy cache and logs
+.firebase/
+firebase-debug.log
+*.log
+
+# OS / editor
+.DS_Store
+Thumbs.db

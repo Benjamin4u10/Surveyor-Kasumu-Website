@@ -1,0 +1,10 @@
+{
+  "name": "ogun-coordinate-converter",
+  "version": "1.0.0",
+  "description": "NNO / UTM Minna / AT6 local / WGS84 coordinate conversion for Ogun State, Nigeria",
+  "type": "module",
+  "main": "src/index.js",
+  "scripts": {
+    "test": "node test/test_converter.mjs"
+  }
+}

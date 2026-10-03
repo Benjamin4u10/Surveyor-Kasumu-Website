@@ -1,0 +1,169 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+@layer base {
+  html {
+    scroll-behavior: auto; /* Let Lenis handle smooth scrolling if used, or GSAP */
+    -webkit-font-smoothing: antialiased;
+    -moz-osx-font-smoothing: grayscale;
+  }
+
+  body {
+    background-color: #F8F9F8;
+    color: #0A0E0B;
+    font-family: 'Inter', system-ui, sans-serif;
+    overflow-x: hidden;
+  }
+
+  ::selection {
+    background-color: #006837;
+    color: #F8F9F8;
+  }
+
+  h1, h2, h3, h4, h5, h6, .font-display {
+    font-family: 'Syne', sans-serif;
+  }
+
+  /* Number fields in the survey tools: no spinner arrows over the figures */
+  input[type='number'] {
+    -moz-appearance: textfield;
+    appearance: textfield;
+  }
+  input[type='number']::-webkit-outer-spin-button,
+  input[type='number']::-webkit-inner-spin-button {
+    -webkit-appearance: none;
+    margin: 0;
+  }
+}
+
+/* ═══════════════════════════════════════════
+   V3 LUXURY EDITORIAL TYPOGRAPHY
+   ═══════════════════════════════════════════ */
+.text-hero {
+  font-family: 'Syne', sans-serif;
+  /* 8vw from tablet up; on phones scale down so "KASUMU" fits the screen instead of being clipped */
+  font-size: clamp(2rem, max(8vw, min(11.5vw, 3rem)), 8rem);
+  line-height: 0.95;
+  letter-spacing: -0.04em;
+  font-weight: 800;
+  text-transform: uppercase;
+}
+
+.text-display {
+  font-family: 'Syne', sans-serif;
+  font-size: clamp(2.5rem, 5vw, 5rem);
+  line-height: 1;
+  letter-spacing: -0.03em;
+  font-weight: 700;
+}
+
+.text-subheading {
+  font-family: 'Inter', sans-serif;
+  font-size: clamp(1.125rem, 2vw, 1.5rem);
+  line-height: 1.5;
+  font-weight: 400;
+  color: #64748B;
+  letter-spacing: -0.01em;
+}
+
+.text-mono-data {
+  font-family: 'JetBrains Mono', 'Fira Code', monospace;
+  font-variant-numeric: tabular-nums;
+  letter-spacing: -0.02em;
+}
+
+/* ═══════════════════════════════════════════
+   ARCHITECTURAL BACKGROUNDS & MASKS
+   ═══════════════════════════════════════════ */
+.bg-topo-dark {
+  background-color: #031209;
+  background-image: radial-gradient(circle at 50% 0%, rgba(0, 104, 55, 0.15), transparent 70%);
+}
+
+/* Brand green, used by the two "take action" sections (sub-consultancy and consultation).
+   The dark sections alternate down the page: deep, green, deep, green, then the near-black footer. */
+.bg-brand-green {
+  background-color: #003d21;
+  background-image: radial-gradient(circle at 15% 0%, rgba(0, 104, 55, 0.55), transparent 60%);
+}
+
+/* ═══════════════════════════════════════════
+   PREMIUM BUTTONS & MAGNETIC EFFECTS
+   ═══════════════════════════════════════════ */
+.btn-premium {
+  @apply relative overflow-hidden rounded-full font-sans font-semibold tracking-wide flex items-center justify-center transition-transform duration-500 ease-out;
+}
+
+.btn-premium::after {
+  content: '';
+  position: absolute;
+  bottom: 0;
+  left: 0;
+  width: 100%;
+  height: 100%;
+  background-color: rgba(255, 255, 255, 0.1);
+  transform: translateY(100%);
+  transition: transform 0.4s cubic-bezier(0.16, 1, 0.3, 1);
+  border-radius: inherit;
+  z-index: 0;
+}
+
+.btn-premium:hover::after {
+  transform: translateY(0);
+}
+
+.btn-premium > * {
+  position: relative;
+  z-index: 1;
+}
+
+/* ═══════════════════════════════════════════
+   GSAP REVEAL UTILITIES
+   ═══════════════════════════════════════════ */
+.clip-text {
+  clip-path: polygon(0 100%, 100% 100%, 100% 100%, 0% 100%);
+  transform: translateY(20px);
+  opacity: 0;
+}
+
+.fade-up {
+  opacity: 0;
+  transform: translateY(40px);
+}
+
+/* Visitors who prefer reduced motion get the content straight away */
+@media (prefers-reduced-motion: reduce) {
+  .clip-text,
+  .fade-up {
+    clip-path: none !important;
+    transform: none !important;
+    opacity: 1 !important;
+  }
+}
+
+/* ═══════════════════════════════════════════
+   SCROLLBAR (MINIMALIST)
+   ═══════════════════════════════════════════ */
+::-webkit-scrollbar { width: 4px; }
+::-webkit-scrollbar-track { background: #F8F9F8; }
+::-webkit-scrollbar-thumb {
+  background: #C5A059;
+  border-radius: 4px;
+}
+
+/* ═══════════════════════════════════════════
+   GRID LINES
+   ═══════════════════════════════════════════ */
+.bg-grid {
+  background-image: 
+    linear-gradient(to right, rgba(0,0,0,0.03) 1px, transparent 1px),
+    linear-gradient(to bottom, rgba(0,0,0,0.03) 1px, transparent 1px);
+  background-size: 64px 64px;
+}
+.bg-grid-dark {
+  background-image: 
+    linear-gradient(to right, rgba(255,255,255,0.03) 1px, transparent 1px),
+    linear-gradient(to bottom, rgba(255,255,255,0.03) 1px, transparent 1px);
+  background-size: 64px 64px;
+}
