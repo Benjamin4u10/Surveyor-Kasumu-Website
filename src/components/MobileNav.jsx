@@ -1,40 +1,21 @@
 import React, { useEffect, useState } from 'react';
-import { Layers, Calculator, User, MessageSquare } from 'lucide-react';
+import { Home, Layers, Calculator, User, MessageSquare } from 'lucide-react';
 
-// Phone and tablet only: an app-style bar fixed to the bottom of the screen, so the tools and
-// the contact form are one tap away instead of a long scroll. Desktop uses the top navigation.
+// Phone and tablet only: an app-style bar fixed to the bottom of the screen. Each button opens
+// its own screen (see SECTION_SCREEN in App.jsx) rather than scrolling one long page.
+// Desktop uses the top navigation.
 const items = [
-  { href: '#services', label: 'Services', icon: Layers, sections: ['services', 'b2b'] },
-  { href: '#tools', label: 'Tools', icon: Calculator, sections: ['tools'] },
-  { href: '#about', label: 'Surveyor', icon: User, sections: ['about'] },
-  { href: '#contact', label: 'Contact', icon: MessageSquare, sections: ['contact'] },
+  { href: '#top', label: 'Home', icon: Home, screen: 'home' },
+  { href: '#services', label: 'Services', icon: Layers, screen: 'services' },
+  { href: '#tools', label: 'Tools', icon: Calculator, screen: 'tools' },
+  { href: '#about', label: 'Surveyor', icon: User, screen: 'about' },
+  { href: '#contact', label: 'Contact', icon: MessageSquare, screen: 'contact' },
 ];
 
 const isField = (el) => !!el && ['INPUT', 'TEXTAREA', 'SELECT'].includes(el.tagName);
 
-export default function MobileNav({ hidden }) {
-  const [current, setCurrent] = useState(null);
+export default function MobileNav({ screen, hidden }) {
   const [typing, setTyping] = useState(false);
-
-  // Highlight the button for whichever section is on screen
-  useEffect(() => {
-    const update = () => {
-      const probe = window.innerHeight * 0.4;
-      let id = null;
-      document.querySelectorAll('main > section[id]').forEach((section) => {
-        const rect = section.getBoundingClientRect();
-        if (rect.top <= probe && rect.bottom > probe) id = section.id;
-      });
-      setCurrent(id); // no re-render when the section has not changed
-    };
-    update();
-    window.addEventListener('scroll', update, { passive: true });
-    window.addEventListener('resize', update);
-    return () => {
-      window.removeEventListener('scroll', update);
-      window.removeEventListener('resize', update);
-    };
-  }, []);
 
   // Slide out of the way while a form field is in use, so the bar never sits on top of the keyboard
   useEffect(() => {
@@ -50,20 +31,20 @@ export default function MobileNav({ hidden }) {
 
   return (
     <nav
-      aria-label="Quick navigation"
+      aria-label="Screens"
       className={`lg:hidden fixed bottom-0 inset-x-0 z-40 bg-white/90 backdrop-blur-xl border-t border-nis-dark/10 shadow-[0_-8px_30px_-12px_rgba(10,14,11,0.25)] pb-[env(safe-area-inset-bottom)] transition-transform duration-300 ease-out ${
         hidden || typing ? 'translate-y-full' : 'translate-y-0'
       }`}
     >
-      <ul className="grid grid-cols-4 max-w-lg mx-auto">
-        {items.map(({ href, label, icon: Icon, sections }) => {
-          const active = sections.includes(current);
+      <ul className="grid grid-cols-5 max-w-lg mx-auto">
+        {items.map(({ href, label, icon: Icon, screen: target }) => {
+          const active = screen === target;
           return (
             <li key={href}>
               <a
                 href={href}
-                aria-current={active ? 'true' : undefined}
-                className={`relative flex flex-col items-center gap-1 pt-3 pb-2.5 text-[9px] font-sans font-bold uppercase tracking-widest transition-colors duration-300 ${
+                aria-current={active ? 'page' : undefined}
+                className={`relative flex flex-col items-center gap-1 pt-3 pb-2.5 text-[9px] font-sans font-bold uppercase tracking-wider transition-colors duration-300 ${
                   active ? 'text-nis-green' : 'text-nis-dark/50'
                 }`}
               >

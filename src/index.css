@@ -88,6 +88,13 @@
   background-image: radial-gradient(circle at 15% 0%, rgba(0, 104, 55, 0.55), transparent 60%);
 }
 
+/* On phones a link to a section further down a screen stops just below the fixed header */
+@media (max-width: 1023px) {
+  main section[id] {
+    scroll-margin-top: 72px;
+  }
+}
+
 /* ═══════════════════════════════════════════
    SWIPE ROWS (PHONES)
    A row of cards that scrolls sideways and snaps card by card. The next card peeks in from the

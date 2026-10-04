@@ -18,8 +18,27 @@ import Footer from './components/Footer';
 
 gsap.registerPlugin(ScrollTrigger);
 
+// On phones and tablets the site is a set of separate screens, one per bottom-bar button,
+// instead of one long scroll. Each section belongs to one screen; the address (#tools, #about...)
+// decides which screen is showing, so the back button and shared links work.
+// On desktop every section is on the page and these only act as scroll targets.
+const SECTION_SCREEN = {
+  top: 'home',
+  'why-us': 'home',
+  services: 'services',
+  b2b: 'services',
+  tools: 'tools',
+  about: 'about',
+  contact: 'contact',
+};
+const FIRST_SECTION = { home: 'top', services: 'services', tools: 'tools', about: 'about', contact: 'contact' };
+const PHONE_QUERY = '(max-width: 1023px)';
+const currentSectionId = () => window.location.hash.slice(1);
+
 export default function App() {
   const [isModalOpen, setIsModalOpen] = useState(false);
+  const [screen, setScreen] = useState(() => SECTION_SCREEN[currentSectionId()] || 'home');
+  const [isPhone, setIsPhone] = useState(() => window.matchMedia(PHONE_QUERY).matches);
   const mainRef = useRef(null);
   const lenisRef = useRef(null);
 
@@ -34,7 +53,6 @@ export default function App() {
         duration: 1.2,
         easing: (t) => Math.min(1, 1.001 - Math.pow(2, -10 * t)), // https://www.desmos.com/calculator/brs54l4xou
         touchMultiplier: 2,
-        anchors: true, // smooth-scroll in-page links (sections carry their own top padding to clear the header)
       });
       lenisRef.current = lenis;
 
@@ -100,6 +118,69 @@ export default function App() {
     };
   }, []);
 
+  // In-page links. A link to a section on the screen you are on scrolls to it; on phones a link to a
+  // section on another screen opens that screen. Either way the address is updated, so Back works.
+  useEffect(() => {
+    const followAddress = () => {
+      const next = SECTION_SCREEN[currentSectionId()];
+      if (next) setScreen(next);
+    };
+    const onClick = (e) => {
+      if (e.defaultPrevented || e.button !== 0 || e.metaKey || e.ctrlKey || e.shiftKey) return;
+      const link = e.target.closest?.('a[href^="#"]');
+      const id = link ? link.getAttribute('href').slice(1) : '';
+      const target = SECTION_SCREEN[id] ? document.getElementById(id) : null;
+      if (!target) return;
+
+      e.preventDefault();
+      if (currentSectionId() !== id) window.history.pushState(null, '', `#${id}`);
+      if (target.getClientRects().length === 0) {
+        followAddress(); // the section is on another screen: open it (the effect below places the scroll)
+      } else if (lenisRef.current) {
+        lenisRef.current.scrollTo(target);
+      } else {
+        target.scrollIntoView();
+      }
+    };
+    const phoneQuery = window.matchMedia(PHONE_QUERY);
+    const onPhoneChange = (e) => setIsPhone(e.matches);
+
+    // Desktop: a link straight to a section (e.g. shared as .../#tools) opens at that section
+    const startId = currentSectionId();
+    if (!phoneQuery.matches && SECTION_SCREEN[startId] && startId !== 'top') {
+      document.getElementById(startId)?.scrollIntoView();
+    }
+
+    document.addEventListener('click', onClick);
+    window.addEventListener('hashchange', followAddress);
+    window.addEventListener('popstate', followAddress);
+    phoneQuery.addEventListener('change', onPhoneChange);
+    return () => {
+      document.removeEventListener('click', onClick);
+      window.removeEventListener('hashchange', followAddress);
+      window.removeEventListener('popstate', followAddress);
+      phoneQuery.removeEventListener('change', onPhoneChange);
+    };
+  }, []);
+
+  // A newly opened screen starts at its top, or at the section that was asked for
+  useEffect(() => {
+    if (!isPhone) return;
+    const id = currentSectionId();
+    const target = SECTION_SCREEN[id] === screen && id !== FIRST_SECTION[screen] ? document.getElementById(id) : null;
+    const y = target ? target.getBoundingClientRect().top + window.scrollY - 72 : 0;
+
+    const lenis = lenisRef.current;
+    if (lenis && !lenis.isStopped) {
+      // End any scroll still animating on the previous screen so it cannot carry over
+      lenis.stop();
+      lenis.start();
+    }
+    window.scrollTo(0, y);
+    if (lenis) lenis.resize(); // the new screen has a different length
+    ScrollTrigger.refresh();
+  }, [screen, isPhone]);
+
   // Freeze the page behind the consultation panel
   useEffect(() => {
     const lenis = lenisRef.current;
@@ -108,23 +189,42 @@ export default function App() {
     else lenis.start();
   }, [isModalOpen]);
 
+  // Below the desktop breakpoint only the current screen's sections are shown.
+  // Every screen except Home starts under the solid header, so it is pushed down by the header's height.
+  const onScreen = (name) => (screen === name ? (name === 'home' ? '' : 'max-lg:pt-[72px]') : 'max-lg:hidden');
+
   return (
     <div ref={mainRef} className="min-h-screen bg-nis-light text-nis-dark font-sans selection:bg-nis-green selection:text-white">
-      <Navbar onOpenModal={() => setIsModalOpen(true)} />
+      <Navbar onOpenModal={() => setIsModalOpen(true)} forceSolid={isPhone && screen !== 'home'} />
 
       <main>
-        <Hero onOpenModal={() => setIsModalOpen(true)} />
-        <ValueProps onOpenModal={() => setIsModalOpen(true)} />
-        <B2BPartnerPortal onOpenModal={() => setIsModalOpen(true)} />
-        <FreeToolsSuite />
-        <TelemetryComparison />
-        <AboutSurveyor onOpenModal={() => setIsModalOpen(true)} />
-        <InteractiveCTA />
+        <div className={onScreen('home')}>
+          <Hero onOpenModal={() => setIsModalOpen(true)} />
+        </div>
+        <div className={onScreen('services')}>
+          <ValueProps onOpenModal={() => setIsModalOpen(true)} />
+          <B2BPartnerPortal onOpenModal={() => setIsModalOpen(true)} />
+        </div>
+        <div className={onScreen('tools')}>
+          <FreeToolsSuite />
+        </div>
+        <div className={onScreen('home')}>
+          <TelemetryComparison />
+        </div>
+        <div className={onScreen('about')}>
+          <AboutSurveyor onOpenModal={() => setIsModalOpen(true)} />
+        </div>
+        <div className={onScreen('contact')}>
+          <InteractiveCTA />
+        </div>
       </main>
 
-      <Footer />
+      {/* On phones the footer closes the Home and Contact screens only */}
+      <div className={screen === 'home' || screen === 'contact' ? '' : 'max-lg:hidden'}>
+        <Footer />
+      </div>
 
-      <MobileNav hidden={isModalOpen} />
+      <MobileNav screen={screen} hidden={isModalOpen} />
 
       <SurveyModal isOpen={isModalOpen} onClose={() => setIsModalOpen(false)} />
     </div>

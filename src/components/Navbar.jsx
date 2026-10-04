@@ -3,7 +3,7 @@ import { gsap } from 'gsap';
 import { Menu, X } from 'lucide-react';
 import nisLogo from '../assets/nis-logo.jpg';
 
-export default function Navbar({ onOpenModal }) {
+export default function Navbar({ onOpenModal, forceSolid = false }) {
   const [scrolled, setScrolled] = useState(false);
   const [mobileOpen, setMobileOpen] = useState(false);
   const navRef = useRef(null);
@@ -23,7 +23,7 @@ export default function Navbar({ onOpenModal }) {
   }, []);
 
   // Over the dark hero the bar is transparent, so its text must be light until it turns solid
-  const solid = scrolled || mobileOpen;
+  const solid = scrolled || mobileOpen || forceSolid;
 
   // Same order as the sections appear on the page, so each link scrolls further down than the one before
   const links = [
