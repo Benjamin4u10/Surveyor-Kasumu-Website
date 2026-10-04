@@ -21,7 +21,7 @@ export default function B2BPartnerPortal({ onOpenModal }) {
   ];
 
   return (
-    <section id="b2b" className="py-32 sm:py-48 relative bg-brand-green text-nis-light overflow-hidden">
+    <section id="b2b" className="py-16 sm:py-32 lg:py-48 relative bg-brand-green text-nis-light overflow-hidden">
       
       {/* Editorial Background image/texture placeholder */}
       <div className="absolute inset-0 opacity-20 bg-[url('https://images.unsplash.com/photo-1524661135-423995f22d0b?q=80&w=2000&auto=format&fit=crop')] bg-cover bg-center mix-blend-luminosity grayscale pointer-events-none" />
@@ -40,13 +40,13 @@ export default function B2BPartnerPortal({ onOpenModal }) {
             <span className="text-nis-gold italic font-light">Partner With Us.</span>
           </h2>
           
-          <p className="fade-up text-sm sm:text-base font-sans text-nis-light/80 font-light leading-relaxed mb-16 max-w-lg">
+          <p className="fade-up text-sm sm:text-base font-sans text-nis-light/80 font-light leading-relaxed mb-10 sm:mb-16 max-w-lg">
             We provide a confidential vetting and lodgement service for survey practitioners who are not yet SURCON-registered. You keep your client relationship; the plan is checked, signed and sealed by a registered surveyor, and its record copy is lodged.
           </p>
 
-          <div className="fade-up grid sm:grid-cols-3 gap-8 sm:gap-12 mb-16 pt-12 border-t border-nis-light/15">
+          <div className="fade-up swipe-row sm:grid sm:grid-cols-3 gap-4 sm:gap-12 mb-10 sm:mb-16 pt-8 sm:pt-12 border-t border-nis-light/15">
             {steps.map((step, idx) => (
-              <div key={idx}>
+              <div key={idx} className="swipe-item w-[72%] sm:w-auto border border-nis-light/15 sm:border-0 p-5 sm:p-0">
                 <p className="font-mono text-xs text-nis-gold mb-4 border-b border-nis-gold/20 pb-3 inline-block">
                   PHASE {step.num}
                 </p>

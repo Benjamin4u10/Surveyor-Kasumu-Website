@@ -6,11 +6,11 @@ import { OFFICE_MAP_LINK } from '../utils/whatsapp';
 
 export default function Footer() {
   return (
-    <footer className="bg-[#0A0E0B] text-nis-light relative overflow-hidden pt-32 pb-12">
+    <footer className="bg-[#0A0E0B] text-nis-light relative overflow-hidden pt-16 lg:pt-32 pb-28 lg:pb-12">
       <div className="absolute inset-0 bg-grid-dark opacity-10 pointer-events-none" />
 
       <div className="max-w-7xl mx-auto px-6 sm:px-12 relative z-10">
-        <div className="grid lg:grid-cols-12 gap-16 lg:gap-8 pb-32 border-b border-nis-light/10">
+        <div className="grid lg:grid-cols-12 gap-10 lg:gap-8 pb-12 lg:pb-32 border-b border-nis-light/10">
           
           <div className="lg:col-span-5">
             <div className="flex items-center gap-4 mb-8">
@@ -29,7 +29,8 @@ export default function Footer() {
             </div>
           </div>
 
-          <div className="lg:col-span-3 lg:col-start-7">
+          {/* Desktop only: on phones the consultation section directly above already shows the office details */}
+          <div className="hidden lg:block lg:col-span-3 lg:col-start-7">
             <p className="font-sans text-[10px] font-bold uppercase tracking-widest text-nis-light/30 mb-8 border-b border-nis-light/10 pb-4">Office</p>
             <ul className="space-y-4 font-sans text-xs text-nis-light/70 uppercase tracking-widest">
               <li>Abeokuta, Ogun State</li>
@@ -40,7 +41,8 @@ export default function Footer() {
             </ul>
           </div>
 
-          <div className="lg:col-span-3">
+          {/* Desktop only: on phones the bottom bar and the menu already do this job */}
+          <div className="hidden lg:block lg:col-span-3">
             <p className="font-sans text-[10px] font-bold uppercase tracking-widest text-nis-light/30 mb-8 border-b border-nis-light/10 pb-4">Navigation</p>
             <ul className="space-y-4 font-sans text-xs text-nis-light/70 uppercase tracking-widest">
               <li><a href="#services" className="hover:text-white transition-colors">Services</a></li>

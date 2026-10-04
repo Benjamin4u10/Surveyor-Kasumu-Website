@@ -25,9 +25,9 @@ export default function ValueProps({ onOpenModal }) {
   ];
 
   return (
-    <section id="services" ref={sectionRef} className="py-32 sm:py-48 relative bg-nis-light text-nis-dark bg-grid overflow-hidden">
+    <section id="services" ref={sectionRef} className="py-16 sm:py-32 lg:py-48 relative bg-nis-light text-nis-dark bg-grid overflow-hidden">
       <div className="max-w-7xl mx-auto px-6 sm:px-12">
-        <div className="flex flex-col lg:flex-row items-start gap-16 lg:gap-32">
+        <div className="flex flex-col lg:flex-row items-start gap-12 lg:gap-32">
           
           {/* Left: Sticky Headline */}
           <div className="lg:w-1/3 lg:sticky lg:top-40 shrink-0">
@@ -53,20 +53,20 @@ export default function ValueProps({ onOpenModal }) {
           </div>
 
           {/* Right: Scrolling Editorial Blocks */}
-          <div className="lg:w-2/3 flex flex-col gap-24 sm:gap-32 mt-16 lg:mt-0">
+          <div className="lg:w-2/3 flex flex-col gap-12 sm:gap-32">
             {services.map((srv, idx) => (
               <div key={idx} className="relative group">
-                <div className="flex flex-col sm:flex-row gap-6 sm:gap-12">
+                <div className="flex flex-row gap-5 sm:gap-12">
                   <div className="fade-up shrink-0">
-                    <span className="font-display text-6xl sm:text-8xl text-nis-dark/5 font-bold group-hover:text-nis-gold transition-colors duration-700">
+                    <span className="font-display text-4xl sm:text-8xl text-nis-dark/10 sm:text-nis-dark/5 font-bold group-hover:text-nis-gold transition-colors duration-700">
                       {srv.num}
                     </span>
                   </div>
-                  <div className="fade-up pt-4">
-                    <h3 className="font-display text-3xl sm:text-4xl mb-6 tracking-tight group-hover:text-nis-green transition-colors duration-500">
+                  <div className="fade-up pt-1 sm:pt-4">
+                    <h3 className="font-display text-2xl sm:text-4xl mb-4 sm:mb-6 tracking-tight group-hover:text-nis-green transition-colors duration-500">
                       {srv.title}
                     </h3>
-                    <p className="font-sans text-sm sm:text-base text-nis-slate font-light leading-relaxed max-w-lg mb-8">
+                    <p className="font-sans text-sm sm:text-base text-nis-slate font-light leading-relaxed max-w-lg mb-5 sm:mb-8">
                       {srv.desc}
                     </p>
                     <div className="flex flex-wrap gap-3">

@@ -21,14 +21,14 @@ export default function TelemetryComparison() {
   ];
 
   return (
-    <section id="why-us" className="py-32 relative bg-[#031209] text-nis-light overflow-hidden">
+    <section id="why-us" className="py-16 sm:py-32 relative bg-[#031209] text-nis-light overflow-hidden">
       {/* Background Grid */}
       <div className="absolute inset-0 bg-grid-dark opacity-30 pointer-events-none" />
 
       <div className="max-w-7xl mx-auto px-6 sm:px-12 relative z-10">
         
         {/* Header */}
-        <div className="flex flex-col md:flex-row md:items-end justify-between gap-10 mb-20 border-b border-nis-light/10 pb-12">
+        <div className="flex flex-col md:flex-row md:items-end justify-between gap-6 md:gap-10 mb-10 md:mb-20 border-b border-nis-light/10 pb-8 md:pb-12">
           <div className="max-w-2xl">
             <h2 className="fade-up text-display leading-tight mb-6">
               The Cost of <br/>
@@ -46,12 +46,13 @@ export default function TelemetryComparison() {
         </div>
 
         {/* Bento Grid: each card's four rows (title, risk, divider, outcome) sit on rows shared by all
-            three cards, so the same row lines up across the cards however many lines the text wraps to */}
-        <div className="grid md:grid-cols-3 gap-6 lg:gap-8">
+            three cards, so the same row lines up across the cards however many lines the text wraps to.
+            On phones the cards sit in one row that swipes sideways. */}
+        <div className="swipe-row md:grid md:grid-cols-3 gap-4 md:gap-6 lg:gap-8">
           {features.map((feat, idx) => (
             <div
               key={idx}
-              className="fade-up group row-span-4 grid grid-rows-subgrid gap-y-8 border border-nis-light/10 bg-[#0A0E0B]/50 backdrop-blur-sm p-8 sm:p-10 transition-colors duration-500 hover:bg-nis-light/[0.03]"
+              className="fade-up group swipe-item w-[84%] md:w-auto grid content-start md:row-span-4 md:grid-rows-subgrid gap-y-6 md:gap-y-8 border border-nis-light/10 bg-[#0A0E0B]/50 backdrop-blur-sm p-8 sm:p-10 transition-colors duration-500 hover:bg-nis-light/[0.03]"
             >
               <h3 className="font-display text-2xl mb-4 tracking-tight group-hover:text-nis-gold transition-colors duration-500">
                 {feat.title}

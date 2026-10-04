@@ -25,7 +25,7 @@ export default function Hero({ onOpenModal }) {
   }, []);
 
   return (
-    <section id="top" ref={containerRef} className="relative min-h-screen flex flex-col justify-end pb-12 sm:pb-24 pt-32 overflow-hidden bg-topo-dark bg-grid-dark text-nis-light">
+    <section id="top" ref={containerRef} className="relative min-h-screen flex flex-col justify-end pb-28 lg:pb-24 pt-32 overflow-hidden bg-topo-dark bg-grid-dark text-nis-light">
       {/* Background Parallax Layer */}
       <div className="hero-bg absolute inset-0 opacity-40 pointer-events-none mix-blend-overlay">
         <div className="absolute inset-0 bg-gradient-to-t from-[#031209] via-transparent to-[#031209]" />

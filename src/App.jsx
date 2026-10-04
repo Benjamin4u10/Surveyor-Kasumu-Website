@@ -5,6 +5,7 @@ import Lenis from 'lenis';
 import 'lenis/dist/lenis.css';
 
 import Navbar from './components/Navbar';
+import MobileNav from './components/MobileNav';
 import Hero from './components/Hero';
 import FreeToolsSuite from './components/FreeToolsSuite';
 import ValueProps from './components/ValueProps';
@@ -122,6 +123,8 @@ export default function App() {
       </main>
 
       <Footer />
+
+      <MobileNav hidden={isModalOpen} />
 
       <SurveyModal isOpen={isModalOpen} onClose={() => setIsModalOpen(false)} />
     </div>

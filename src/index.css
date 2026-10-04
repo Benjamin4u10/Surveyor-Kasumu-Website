@@ -89,6 +89,36 @@
 }
 
 /* ═══════════════════════════════════════════
+   SWIPE ROWS (PHONES)
+   A row of cards that scrolls sideways and snaps card by card. The next card peeks in from the
+   right edge so it is obvious there is more. From the breakpoint set on the element (sm: / md:)
+   the same markup becomes a normal grid.
+   ═══════════════════════════════════════════ */
+.swipe-row {
+  display: flex;
+  overflow-x: auto;
+  scroll-snap-type: x mandatory;
+  scroll-padding-left: 1.5rem;
+  -webkit-overflow-scrolling: touch;
+  scrollbar-width: none;
+  margin-left: -1.5rem;
+  margin-right: -1.5rem;
+  padding-left: 1.5rem;
+  padding-right: 1.5rem;
+}
+.swipe-row::-webkit-scrollbar { display: none; }
+.swipe-item {
+  flex-shrink: 0;
+  scroll-snap-align: start;
+}
+@media (min-width: 640px) {
+  .swipe-row.sm\:grid { display: grid; overflow: visible; margin-left: 0; margin-right: 0; padding-left: 0; padding-right: 0; }
+}
+@media (min-width: 768px) {
+  .swipe-row.md\:grid { display: grid; overflow: visible; margin-left: 0; margin-right: 0; padding-left: 0; padding-right: 0; }
+}
+
+/* ═══════════════════════════════════════════
    PREMIUM BUTTONS & MAGNETIC EFFECTS
    ═══════════════════════════════════════════ */
 .btn-premium {

@@ -38,9 +38,9 @@ export default function FreeToolsSuite() {
   const [areaResult, setAreaResult] = useState(null);
 
   const tabs = [
-    { id: 'converter', label: 'Coordinate Transformation' },
-    { id: 'traverse', label: 'Traverse Engine' },
-    { id: 'area', label: 'Polygon Area Compute' },
+    { id: 'converter', label: 'Coordinate Transformation', short: 'Converter' },
+    { id: 'traverse', label: 'Traverse Engine', short: 'Traverse' },
+    { id: 'area', label: 'Polygon Area Compute', short: 'Area' },
   ];
 
   // Any edit invalidates the displayed result, so a result never sits beside inputs it wasn't computed from
@@ -93,32 +93,34 @@ export default function FreeToolsSuite() {
   };
 
   return (
-    <section id="tools" className="py-32 relative bg-white text-nis-dark border-t border-nis-dark/5">
+    <section id="tools" className="py-16 sm:py-32 relative bg-white text-nis-dark border-t border-nis-dark/5">
       <div className="max-w-7xl mx-auto px-6 sm:px-12">
 
-        <div className="flex flex-col lg:flex-row gap-16 lg:gap-24">
+        <div className="flex flex-col lg:flex-row gap-6 lg:gap-24">
 
           {/* Left: Navigation & Intro */}
           <div className="lg:w-1/3 shrink-0">
-            <h2 className="fade-up font-display text-4xl mb-6 tracking-tight">Geospatial<br/>Utility Suite.</h2>
-            <p className="fade-up text-sm font-sans text-nis-slate font-light leading-relaxed mb-12 max-w-sm">
+            <h2 className="fade-up font-display text-4xl mb-4 lg:mb-6 tracking-tight">Geospatial<br/>Utility Suite.</h2>
+            <p className="fade-up text-sm font-sans text-nis-slate font-light leading-relaxed mb-6 lg:mb-12 max-w-sm">
               Professional-grade coordinate transformation and cadastral geometry engines. Provided pro-bono for Nigerian land professionals.
             </p>
 
-            <div className="fade-up flex flex-col gap-0 border-t border-nis-dark/10" role="tablist" aria-label="Survey tools">
+            {/* One slim row of tabs on phones, the stacked list on desktop */}
+            <div className="fade-up flex flex-row lg:flex-col gap-0 border-t border-nis-dark/10" role="tablist" aria-label="Survey tools">
               {tabs.map((t) => (
                 <button
                   key={t.id}
                   role="tab"
                   aria-selected={activeTab === t.id}
                   onClick={() => setActiveTab(t.id)}
-                  className={`w-full text-left py-5 px-4 font-sans text-xs uppercase tracking-widest font-bold border-b transition-colors duration-300 ${
+                  className={`flex-1 lg:w-full text-center lg:text-left py-4 lg:py-5 px-1 lg:px-4 font-sans text-[11px] lg:text-xs uppercase tracking-widest font-bold border-b-2 lg:border-b transition-colors duration-300 ${
                     activeTab === t.id
                       ? 'border-nis-dark text-nis-dark bg-nis-dark/5'
                       : 'border-nis-dark/10 text-nis-dark/40 hover:text-nis-dark hover:bg-nis-dark/[0.02]'
                   }`}
                 >
-                  <span className="flex items-center justify-between">
+                  <span className="lg:hidden">{t.short}</span>
+                  <span className="hidden lg:flex items-center justify-between">
                     {t.label}
                     {activeTab === t.id && <ArrowRight className="w-4 h-4" />}
                   </span>

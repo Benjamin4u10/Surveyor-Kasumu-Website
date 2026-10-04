@@ -17,19 +17,19 @@ export default function InteractiveCTA() {
   };
 
   return (
-    <section id="contact" className="py-32 relative bg-brand-green text-nis-light overflow-hidden">
+    <section id="contact" className="py-16 sm:py-32 relative bg-brand-green text-nis-light overflow-hidden">
       {/* Brand green (shared with the sub-consultancy section): keeps the light / dark rhythm after the
           white profile section, and is clearly a different colour from the near-black footer below it */}
       <div className="absolute inset-0 bg-grid-dark opacity-40 pointer-events-none" />
 
       <div className="max-w-7xl mx-auto px-6 sm:px-12 relative z-10">
-        <div className="flex flex-col lg:flex-row gap-16 lg:gap-24">
+        <div className="flex flex-col lg:flex-row gap-10 lg:gap-24">
           
           <div className="lg:w-1/2">
             <h2 className="fade-up text-display leading-tight mb-8 text-white">
               Initiate <br/> <span className="text-nis-gold">Consultation.</span>
             </h2>
-            <p className="fade-up text-sm font-sans text-nis-light/80 font-light leading-relaxed max-w-sm mb-12">
+            <p className="fade-up text-sm font-sans text-nis-light/80 font-light leading-relaxed max-w-sm mb-8 sm:mb-12">
               Send your property details for a quotation in line with the NIS professional scale of fees, or for a B2B lodgement review.
             </p>
             <div className="fade-up border-l border-nis-light/20 pl-6">
@@ -49,7 +49,7 @@ export default function InteractiveCTA() {
           </div>
 
           <div className="lg:w-1/2 fade-up">
-            <div className="bg-white text-nis-dark p-8 sm:p-12 border border-nis-dark/10">
+            <div className="bg-white text-nis-dark p-6 sm:p-12 border border-nis-dark/10">
               {whatsappLink ? (
                 <div className="py-16 text-center">
                   <h4 className="font-display text-3xl mb-4">Transmission Ready</h4>

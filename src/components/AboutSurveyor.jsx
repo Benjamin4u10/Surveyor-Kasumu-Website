@@ -5,13 +5,13 @@ import portrait from '../assets/surveyor-portrait.jpg';
 
 export default function AboutSurveyor({ onOpenModal }) {
   return (
-    <section id="about" className="py-32 relative bg-white text-nis-dark border-t border-nis-dark/5">
+    <section id="about" className="py-16 sm:py-32 relative bg-white text-nis-dark border-t border-nis-dark/5">
       <div className="max-w-7xl mx-auto px-6 sm:px-12">
-        <div className="flex flex-col lg:flex-row gap-16 lg:gap-24">
+        <div className="flex flex-col lg:flex-row gap-10 lg:gap-24">
 
           {/* Left: Portrait */}
           <div className="lg:w-5/12 shrink-0 fade-up">
-            <div className="relative aspect-[4/5] max-w-md bg-nis-light border border-nis-dark/10 overflow-hidden lg:sticky lg:top-32">
+            <div className="relative aspect-square sm:aspect-[4/5] max-w-md bg-nis-light border border-nis-dark/10 overflow-hidden lg:sticky lg:top-32">
               <img
                 src={portrait}
                 alt="Portrait of Surv. Kasumu Taiwo, MNIS"
@@ -20,7 +20,7 @@ export default function AboutSurveyor({ onOpenModal }) {
                 loading="lazy"
                 className="w-full h-full object-cover object-top"
               />
-              <div className="absolute bottom-0 inset-x-0 px-6 pb-6 pt-24 bg-gradient-to-t from-nis-deep via-nis-deep/70 to-transparent">
+              <div className="absolute bottom-0 inset-x-0 px-6 pb-5 sm:pb-6 pt-16 sm:pt-24 bg-gradient-to-t from-nis-deep via-nis-deep/70 to-transparent">
                 <p className="font-display text-lg text-white tracking-tight">
                   Surv. Kasumu Taiwo<PostNominal className="text-[0.6em] text-nis-gold">MNIS</PostNominal>
                 </p>
@@ -35,13 +35,13 @@ export default function AboutSurveyor({ onOpenModal }) {
               <span className="w-8 h-px bg-nis-green"></span>
               The Principal Surveyor
             </p>
-            <h2 className="fade-up text-display leading-[0.95] mb-10">
+            <h2 className="fade-up text-display leading-[0.95] mb-8 sm:mb-10">
               Surv. Kasumu <br/>
               <span className="text-nis-gray">Taiwo</span>
               <PostNominal className="text-[0.3em] font-normal text-nis-green">MNIS</PostNominal>
             </h2>
 
-            <div className="fade-up space-y-6 font-sans text-sm sm:text-base text-nis-slate font-light leading-relaxed max-w-xl mb-12">
+            <div className="fade-up space-y-6 font-sans text-sm sm:text-base text-nis-slate font-light leading-relaxed max-w-xl mb-10 sm:mb-12">
               <p>
                 Surv. Kasumu Taiwo<PostNominal>MNIS</PostNominal> is the Principal Surveyor of Kasumu Taiwo & Co. Ltd, a land surveying practice based in Abeokuta, Ogun State. A graduate of the Federal School of Surveying, Oyo, he has spent over 40 years in the profession. He is registered to practise by the Surveyors Council of Nigeria and is a Member of the Nigerian Institution of Surveyors.
               </p>
